@@ -47,6 +47,32 @@ To compile the extension modules:
 
 ---
 
+## Building controller_neurons_module
+
+The controller neurons (e.g. `diff_neuron_nestml`) are **generated and compiled with NESTML** from controller_nest_module/controller_module.nestml`. This requires NEST 3.9 and `nestml==8.2.0`, with `nest-config` available in your `PATH` (e.g. `export PATH=<path_to_your_nest>/bin:$PATH`.
+
+1. **Create a folder for the generated code** (inside the tests folder):
+
+   ```
+   mkdir nestml_generated
+   ```
+
+2. **Generate, compile and install the module**:
+
+   ```
+   echo '{"nest_version": "v3.9.0"}' > nestml_generated/nestml_codegen_opts.json
+   nestml --input_path ../controller_nest_module/controller_module.nestml \
+          --target_path nestml_generated \
+          --target_platform NEST --module_name controller_neurons_module \
+          --codegen_opts nestml_generated/nestml_codegen_opts.json
+   ```
+
+   The module is installed in the NEST modules folder and can be loaded with `nest.Install("controller_neurons_module")`.
+
+To regenerate, delete `nestml_generated` and repeat from step 1.
+
+---
+
 ## Using the Module in Python
 
 To load the compiled module:
